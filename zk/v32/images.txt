@@ -1,0 +1,12 @@
+eip8425-seed:     Finished `release` profile [optimized] target(s) in 18.93s
+image seed 3e5752de5ea5371b778df0421ab9c76eb4a041055b7b52f12da2c2ae6f60d796
+eip8425-seed-fast:     Finished `release` profile [optimized] target(s) in 18.51s
+image seed-fast 1ccd33b71429a8e647fa335bed61ae61ec80d552a51e54629e4ec966345af177
+rescue-xpub:     Finished `release` profile [optimized] target(s) in 18.58s
+image xpub 11734d85b1107f343f94776275fbbe821e1e17e6a337ab2dafc4f02671803139
+rescue-xpub-fast:     Finished `release` profile [optimized] target(s) in 18.72s
+image xpub-fast 6147e2d0b2fd69b7faec1ed13de63887297f56a4b8fb437dc14a8b5fe5acd6f0
+rescue-xpriv:     Finished `release` profile [optimized] target(s) in 18.58s
+image xpriv 83765f7acd13240c3e029b278cfef643f9201b4bc332c6762ed94bca125af893
+rescue-xpriv-fast:     Finished `release` profile [optimized] target(s) in 18.24s
+image xpriv-fast 683cbc1a2f3615cc215c36491c2a5cb91d2cadbcf7993d6f8be0b1f1a44e71b9

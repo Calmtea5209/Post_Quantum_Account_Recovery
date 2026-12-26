@@ -1,0 +1,34 @@
+{
+ "seed-fast": [
+  1000,
+  1000
+ ],
+ "seed": [
+  100,
+  100
+ ],
+ "xpub-fast": [
+  1000,
+  1000
+ ],
+ "xpriv-fast": [
+  1000,
+  1000
+ ],
+ "seed-fast_cycles": {
+  "n": 1000,
+  "min": 810905,
+  "median": 820209.5,
+  "max": 829883,
+  "distinct": 736,
+  "corr_with_scalar_bits": 0.9858694869399898
+ },
+ "seed_cycles": {
+  "n": 100,
+  "min": 10511349,
+  "median": 10511349.0,
+  "max": 10511349,
+  "distinct": 1,
+  "corr_with_scalar_bits": null
+ }
+}

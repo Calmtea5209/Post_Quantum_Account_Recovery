@@ -1,0 +1,7 @@
+original request             accepted  exit=0 
+chain ID 1 -> 0              rejected  exit=2 Invalid recovery: recovery claim mismatch
+account changed              rejected  exit=2 Invalid recovery: recovery claim mismatch
+nonce 0 -> 1                 rejected  exit=2 Invalid recovery: recovery claim mismatch
+delegate changed             rejected  exit=2 Invalid recovery: recovery claim mismatch
+authorization tag changed    rejected  exit=2 Invalid recovery: recovery claim mismatch
+one proof bit flipped        rejected  exit=2 Invalid recovery: verification indicates proof is invalid

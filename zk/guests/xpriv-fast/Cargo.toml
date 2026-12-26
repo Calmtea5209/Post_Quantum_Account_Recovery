@@ -1,0 +1,28 @@
+[package]
+name = "rescue-xpriv-fast"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[package.metadata.risc0]
+rustc-flags = ["-Zlocation-detail=none"]
+
+[dependencies]
+risc0-zkvm = { version = "=3.1.0", default-features = false, features = ["std"] }
+hmac = "=0.12.1"
+sha2 = "=0.10.9"
+sha3 = "=0.10.8"
+k256 = { version = "=0.13.4", default-features = false, features = ["arithmetic", "ecdsa"] }
+
+# Accelerated forks maintained by RISC Zero, same versions as upstream (k256 0.13.4, crypto-bigint 0.5.5).
+# The forks need the ecdsa feature when built for the zkVM; src/ is identical to the unaccelerated variant.
+[patch.crates-io]
+k256 = { git = "https://github.com/risc0/RustCrypto-elliptic-curves", rev = "7d4a8d6477e258ce4169ee4669cf92aee0582c39" }
+crypto-bigint = { git = "https://github.com/risc0/RustCrypto-crypto-bigint", tag = "v0.5.5-risczero.0" }
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true

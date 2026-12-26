@@ -1,0 +1,49 @@
+
+====== Experiment 1: implementation correctness (published test values) ======
+  [pass] Official BIP-32 test vectors 1-4: 17/17
+  [pass] First address of the public Hardhat test wallet
+  [pass] EIP-8425 test vector: account
+  [pass] EIP-8425 test vector: tag
+  [pass] EIP-8425 test vector: public_input_hash
+
+====== Experiment 2: effect of hardened steps (attacker holds the parent public key and one child private key) ======
+  [pass] Normal step: the parent private key is recovered
+  [pass] Hardened step: the same computation does not yield the parent private key
+  [pass] Hardened step: the child public key cannot be derived from the parent public key
+
+====== Experiment 3: disclosure of the three statements (first 5 addresses) ======
+  variant  linkable addresses  recoverable private keys
+  seed     0/5                 0/5
+  xpub     5/5                 0/5 (going further requires a quantum computer)
+  xpriv    5/5                 5/5
+  [pass] xpub variant: all addresses of the account can be linked
+  [pass] xpriv variant: all private keys of the account can be computed classically
+
+====== Experiment 4: cross-chain effect of a recovery on chain A ======
+  The same path gives the same address on both chains: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+  Third party on A (legacy signatures disabled): rejected
+  [pass] Result as expected on A (legacy signatures disabled)
+  Third party on B (legacy signatures accepted): accepted
+  [pass] Result as expected on B (legacy signatures accepted)
+  [pass] Control: a different hardened path on chain B is not exposed (first 20 addresses checked)
+
+====== Additional check: public input binding (any changed field changes the hash) ======
+  [pass] Different chain: the public input hash changes, so the old proof cannot be reused
+  [pass] Nonce + 1: the public input hash changes, so the old proof cannot be reused
+  [pass] Different delegate: the public input hash changes, so the old proof cannot be reused
+
+====== Calculations: gas, capacity and search cost ======
+  EIP-8425 recovery data: 60 + 222,668 = 222,728 bytes
+  Calldata floor (draft, 64 gas/byte): 12,000 + 64 x 222,728 = 14,266,592 gas
+  Share of the transaction gas cap 16,777,216: 85.0%
+  Estimate at the current 40 gas/byte: 21,000 + 40 x 222,728 = 8,930,120 gas (53.2%)
+  At a block gas limit of 60,000,000: at most 4 recoveries per block
+  At most 28,800 per day (one block every 12 seconds, used for recoveries only)
+  100,000 accounts take at least 3.5 days
+  1,000,000 accounts take at least 34.7 days
+  Wrapped in Groth16 (about 270,000 gas): roughly 50 times cheaper, but not quantum-resistant
+  Quantum search (idealized, about 2^(bits/2) iterations):
+    12-word mnemonic: 128 bits of entropy -> 2^64; limited by the 160-bit address: 2^64
+    24-word mnemonic: 256 bits of entropy -> 2^128; limited by the 160-bit address: 2^80
+
+All checks passed.

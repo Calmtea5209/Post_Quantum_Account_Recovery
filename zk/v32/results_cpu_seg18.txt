@@ -1,0 +1,13 @@
+host: Intel(R) Xeon(R) w5-3435X, threads=16, r0vm 3.2.0, 2026-12-24T12:56Z, segment_po2=18
+run 1 seed-fast load=25.83
+prove_s=175.46 verify_ms=14.51 seal_bytes=222668 user_cycles=825508 total_cycles=1179648 segments=5 journal=f39fd6e51aad88f6f4ce6ab8827279cfffb92266fbfe5bf03cd863d89a88d251010e59ee7fef15000d44885af6166b5574400f4d9ee5e28d40a4b7b83c0e30304b3d3027ecdee1bc275d899267cb40ba081325fb
+tampered_journal_rejected=true
+wall_s=175.51 peak_rss_kb=2424364 cpu=1480%
+run 2 seed-fast load=24.36
+prove_s=176.60 verify_ms=13.27 seal_bytes=222668 user_cycles=825508 total_cycles=1179648 segments=5 journal=f39fd6e51aad88f6f4ce6ab8827279cfffb92266fbfe5bf03cd863d89a88d251010e59ee7fef15000d44885af6166b5574400f4d9ee5e28d40a4b7b83c0e30304b3d3027ecdee1bc275d899267cb40ba081325fb
+tampered_journal_rejected=true
+wall_s=176.65 peak_rss_kb=2423696 cpu=1490%
+run 3 seed-fast load=23.81
+prove_s=176.30 verify_ms=13.03 seal_bytes=222668 user_cycles=825508 total_cycles=1179648 segments=5 journal=f39fd6e51aad88f6f4ce6ab8827279cfffb92266fbfe5bf03cd863d89a88d251010e59ee7fef15000d44885af6166b5574400f4d9ee5e28d40a4b7b83c0e30304b3d3027ecdee1bc275d899267cb40ba081325fb
+tampered_journal_rejected=true
+wall_s=176.35 peak_rss_kb=2422076 cpu=1489%
